@@ -1,0 +1,2 @@
+TOKEN = "7891534645:AAEkkWABjMpc4tZ2cDbyGLQDSWgag8LoJj4"
+DB_NAME = "tasks.db"

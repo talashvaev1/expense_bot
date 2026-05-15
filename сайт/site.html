@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Прости меня 💖</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      font-family:"Poppins",Arial,sans-serif;
+      background:linear-gradient(270deg,#ff758c,#ff7eb3,#ffd6a5,#caffbf);
+      background-size:600% 600%;
+      animation:bgMove 14s ease infinite;
+      color:#fff;
+      text-align:center;
+      overflow:hidden;
+    }
+    @keyframes bgMove{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    h1{
+      font-size:2.2rem;
+      margin-bottom:10px;
+      text-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+    p{
+      max-width:600px;
+      font-size:1.1rem;
+      line-height:1.6;
+      margin-bottom:30px;
+      text-shadow:0 2px 4px rgba(0,0,0,0.2);
+    }
+    button{
+      background:#fff;
+      color:#ff4f81;
+      border:none;
+      padding:12px 28px;
+      font-size:1rem;
+      border-radius:30px;
+      cursor:pointer;
+      font-weight:600;
+      transition:all 0.3s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+    button:hover{
+      transform:scale(1.05);
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .heart{
+      position:fixed;
+      bottom:0;
+      font-size:24px;
+      animation:float 4s linear forwards;
+      opacity:0.9;
+    }
+    @keyframes float{
+      0%{transform:translateY(0) scale(1);opacity:1}
+      100%{transform:translateY(-100vh) scale(0.5);opacity:0}
+    }
+
+    .message{
+      margin-top:20px;
+      font-size:1.3rem;
+      opacity:0;
+      transition:opacity 1s;
+    }
+    .message.show{opacity:1}
+
+    .photo-container{
+      margin-top:30px;
+      opacity:0;
+      transform:scale(0.8);
+      transition:opacity 1s ease, transform 1s ease;
+    }
+    .photo-container.show{
+      opacity:1;
+      transform:scale(1);
+    }
+    .photo-container img{
+      width:180px;
+      height:180px;
+      object-fit:cover;
+      border-radius:50%;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      border:3px solid #fff;
+    }
+    .photo-container p{
+      font-size:1.2rem;
+      margin-top:12px;
+      color:#fff;
+      text-shadow:0 2px 5px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>Прости меня, пожалуйста 💖</h1>
+  <p>
+    Я знаю, что, возможно, обидел(а) тебя неосознанно.
+    Мне правда очень жаль. Ты — важный человек для меня, и я не хочу терять наше тёплое общение.
+    Надеюсь, ты сможешь простить и улыбнуться снова 😊
+  </p>
+  <button id="forgiveBtn">Прости меня 💌</button>
+  <div id="thanksMsg" class="message">Спасибо, что простила 💖</div>
+
+  <div class="photo-container" id="photoBox">
+    <!-- 🔽 Замени src="roza.jpg" на путь к твоему фото -->
+    <img src="https://i.pinimg.com/736x/66/0d/c4/660dc4595103ca59381029f1e7f5d2be.jpg" >
+    <p>🌹 Это роза для тебя 🌹</p>
+  </div>
+
+  <script>
+    const btn=document.getElementById('forgiveBtn');
+    const msg=document.getElementById('thanksMsg');
+    const photo=document.getElementById('photoBox');
+
+    btn.addEventListener('click',()=>{
+      msg.classList.add('show');
+      photo.classList.add('show');
+      // создаём несколько "сердечек"
+      for(let i=0;i<15;i++){
+        const heart=document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent='💗';
+        heart.style.left=Math.random()*100+'vw';
+        heart.style.fontSize=Math.random()*20+15+'px';
+        heart.style.animationDuration=3+Math.random()*2+'s';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+      }
+    });
+  </script>
+</body>
+</html>
